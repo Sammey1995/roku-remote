@@ -1,0 +1,23 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+app/build/
+manual-build/
+*.apk
+*.aab
+*.idsig
+*.class
+*.dex
+
+# Signing material — never commit keystores
+*.keystore
+*.jks
+keystore.properties
+
+# Machine-local Android config (SDK path differs per machine)
+local.properties
+
+# IDE / OS noise
+.idea/
+*.iml
+.DS_Store

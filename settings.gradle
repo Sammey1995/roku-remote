@@ -1,0 +1,2 @@
+rootProject.name = 'RokuRemote'
+include ':app'

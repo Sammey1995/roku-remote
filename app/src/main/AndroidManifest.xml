@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.samuelfalk.rokuremote">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- CHANGE_WIFI_MULTICAST_STATE lets the app hold a MulticastLock
+         during the SSDP scan (v1.5 TV discovery): without it most Wi-Fi
+         radios filter the TVs' multicast replies out in hardware and
+         discovery silently finds nothing. The lock is held only for the
+         few seconds a scan runs. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- usesCleartextTraffic is required, not a shortcut: Roku ECP is
+         plain HTTP on port 8060 and offers no TLS, and Android blocks
+         cleartext by default — without this flag every request to the
+         TV would be refused by the platform before it left the phone.
+         The exposure is bounded by the fact that the app only ever
+         talks to the user-entered TV address on the home LAN. -->
+    <application
+        android:label="Roku Remote"
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

@@ -1,0 +1,28 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.samuelfalk.rokuremote'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.samuelfalk.rokuremote'
+        minSdk 26
+        targetSdk 34
+        versionCode 6
+        versionName '1.5'
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
